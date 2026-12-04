@@ -27,7 +27,7 @@ classifiers = [
 ]
 dependencies = [
     "furl",
-    "requests",
+    "requests >= 2.34.0",  # 2.34+ ships its own type stubs
 ]
 
 [project.urls]
@@ -40,7 +40,6 @@ dependencies = [
 docs = ["sphinx", "sphinx-rtd-theme"]
 types = [
     "mypy",
-    "types-requests",
 ]
 dev = [
     "pytest",

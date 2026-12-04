@@ -108,7 +108,7 @@ class APIClient(Session):
                     raise TypeError(
                         "httplib cookiejar is not supported on client instances"
                     )
-                case "cookies" if isinstance(value, Mapping):
+                case "cookies" if isinstance(value, dict):
                     # this mutates the passed in cookiejar
                     cookiejar_from_dict(value, cookiejar=self.cookies)
                 case "adapters":
@@ -144,9 +144,7 @@ class APIClient(Session):
         session_kwargs = adapter.get_client_session_kwargs()
         return cls(base_url, session_kwargs, **kwargs)
 
-    def request(
-        self, method: str | bytes, url: str | bytes, *args, **kwargs
-    ) -> Response:
+    def request(self, method: str, url: str | bytes, *args, **kwargs) -> Response:
         """
         Pre-process a request before calling the parent method.
 

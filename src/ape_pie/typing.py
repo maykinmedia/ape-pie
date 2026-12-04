@@ -16,43 +16,48 @@ from typing import (
 from requests.cookies import RequestsCookieJar
 
 if TYPE_CHECKING:
-    # imports from stubs
-    from _typeshed import Incomplete
-    from requests.api import _HeadersMapping
-    from requests.sessions import (
-        _Auth,
-        _Cert,
-        _Data,
-        _Files,
-        _HooksInput,
-        _Params,
-        _TextMapping,
-        _Timeout,
-        _Verify,
+    # requests ships its own type annotations since 2.34. The aliases live in the
+    # private ``requests._types`` module, which is only available while type checking
+    # (they're defined in an ``if TYPE_CHECKING`` block). They are what the public
+    # ``requests.request`` and ``requests.Session.request`` signatures are annotated
+    # with, so we depend on them rather than duplicating (and drifting from) them. As
+    # these imports never happen at runtime, a change upstream can only break type
+    # checking, never the library itself.
+    from requests._types import (
+        AuthType,
+        CertType,
+        DataType,
+        FilesType,
+        HeadersType,
+        HooksInputType,
+        JsonType,
+        ParamsType,
+        TimeoutType,
+        VerifyType,
     )
 
 
 class RequestKwargs(TypedDict, total=False):
     """
-        Supposed to be ParamSpec.kwargs of `requests.request`
+    Supposed to be ParamSpec.kwargs of `requests.request`.
     `"""
 
-    # from BaseRequestKwargs - modern requests versions have requests._types
-    headers: _HeadersMapping
-    cookies: RequestsCookieJar | CookieJar | _TextMapping | None
-    files: _Files | None
-    auth: _Auth | None
-    timeout: _Timeout | None
+    # mirrors requests._types.BaseRequestKwargs
+    headers: HeadersType
+    cookies: RequestsCookieJar | CookieJar | dict[str, str]
+    files: FilesType
+    auth: AuthType
+    timeout: TimeoutType
     allow_redirects: bool
-    proxies: _TextMapping | None
-    hooks: _HooksInput | None
-    stream: bool | None
-    verify: _Verify
-    cert: _Cert
-    # from RequestKwargs, which subclasses BaseRequestKwargs
-    params: _Params
-    data: _Data
-    json: Incomplete
+    proxies: dict[str, str]
+    hooks: HooksInputType
+    stream: bool
+    verify: VerifyType
+    cert: CertType
+    # mirrors requests._types.RequestKwargs, which subclasses BaseRequestKwargs
+    params: ParamsType
+    data: DataType
+    json: JsonType
     # not taken directly by requests.request, but can be set on requests.Session,
     # see :attr:`requests.Session.__attrs__`
     trust_env: bool
